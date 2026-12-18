@@ -149,6 +149,7 @@ class Bayernluft extends utils.Adapter {
 
                     device.reachable = true;
                     this.setState(`${device.id}.info.reachable`, true, true);
+                    this.setState(`${device.id}.info.unreachable`, false, true);
                     isAtLeastOneDeviceReachable = true;
                     //connection state set to true if at least one device is reachable
                 } else {
@@ -160,6 +161,7 @@ class Bayernluft extends utils.Adapter {
 
                     device.reachable = false;
                     this.setState(`${device.id}.info.reachable`, false, true);
+                    this.setState(`${device.id}.info.unreachable`, true, true);
                 }
             } catch (error) {
                 if (device.reachable === undefined || device.reachable) {
@@ -170,6 +172,7 @@ class Bayernluft extends utils.Adapter {
 
                 device.reachable = false;
                 this.setState(`${device.id}.info.reachable`, false, true);
+                this.setState(`${device.id}.info.unreachable`, true, true);
             }
         }
 
@@ -620,6 +623,35 @@ class Bayernluft extends utils.Adapter {
                         },
                         type: 'boolean',
                         role: 'indicator.reachable',
+                        read: true,
+                        write: false,
+                    },
+                    native: {},
+                },
+                { preserve: { common: ['name'] } },
+            );
+
+            // Create unreachable indicator
+            await this.extendObject(
+                `${device.id}.info.unreachable`,
+                {
+                    type: 'state',
+                    common: {
+                        name: {
+                            en: 'Device is unreachable',
+                            de: 'Gerät ist nicht erreichbar',
+                            ru: 'Устройство недоступно',
+                            pt: 'O dispositivo está inacessível',
+                            nl: 'Apparaat is niet bereikbaar',
+                            fr: "L'appareil est injoignable",
+                            it: 'Il dispositivo non è raggiungibile',
+                            es: 'Dispositivo inaccesible',
+                            pl: 'Urządzenie jest nieosiągalne',
+                            uk: 'Пристрій недоступний',
+                            'zh-cn': 'Device is unreachable',
+                        },
+                        type: 'boolean',
+                        role: 'indicator.maintenance.unreach',
                         read: true,
                         write: false,
                     },
@@ -1724,6 +1756,7 @@ class Bayernluft extends utils.Adapter {
             response = await NodeFetch(url);
         } catch (error) {
             this.setState(`${device.id}.info.reachable`, false, true);
+            this.setState(`${device.id}.info.unreachable`, true, true);
             if (error.code == 'ETIMEDOUT') {
                 this.log.warn(
                     `An error has occured while trying to get response from device ${device.name}. Connection timed out!`,
