@@ -41,6 +41,7 @@ Also a big thanks to the company Bayernluft for their great support
 -->
 
 ### **WORK IN PROGRESS**
+- (GermanBluefox) Added state info.unreachable with role indicator.maintenance.unreach (#233)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires node.js >= 22 now
 - (copilot) Adapter requires admin >= 7.7.22 now
